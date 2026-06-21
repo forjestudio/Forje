@@ -1,0 +1,2299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORJE Studios — Web Design & Development Studio</title>
+  <meta name="description" content="FORJE Studios builds websites that do more than just exist. Web design, development, and site maintenance for brands that mean business." />
+  <meta name="author" content="FORJE" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0d0608" />
+
+  <!-- Open Graph / Social share -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://forje.studio/" />
+  <meta property="og:title" content="FORJE — Web Design & Development Studio" />
+  <meta property="og:description" content="Your website should do more than just exist. FORJE Studios builds purposeful, high-performance websites for brands that mean business." />
+  <meta property="og:image" content="https://forje.studio/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="FORJE" />
+
+  <!-- Twitter / X card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FORJE — Web Design & Development Studio" />
+  <meta name="twitter:description" content="Your website should do more than just exist. FORJE Studios builds purposeful, high-performance websites for brands that mean business." />
+  <meta name="twitter:image" content="https://forje.studio/og-image.jpg" />
+
+  <!-- DNS prefetch for performance -->
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0d0608',
+            base2: '#110508',
+            crimson: '#C41E3A',
+            'crimson-dark': '#9e1830',
+            'text-primary': '#F5F0F0',
+            'text-muted': '#8A7A7D',
+          },
+          fontFamily: {
+            heading: ['Bricolage Grotesque', 'sans-serif'],
+            body: ['Space Grotesk', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: #0d0608;
+      color: #F5F0F0;
+      font-family: 'Space Grotesk', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: #C41E3A;
+      z-index: 9997;
+      transition: width 0.05s linear;
+    }
+
+    /* Marquee */
+    .marquee-outer {
+      overflow: hidden;
+      border-top: 1px solid rgba(196,30,58,0.15);
+      border-bottom: 1px solid rgba(196,30,58,0.15);
+      background: #060608;
+      padding: 14px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 22s linear infinite;
+    }
+
+    .marquee-track:hover { animation-play-state: paused; }
+
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-right: 1.5rem;
+      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8A7A7D;
+    }
+
+    .marquee-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #C41E3A;
+      flex-shrink: 0;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+
+
+    /* Process steps */
+    .process-step {
+      border-left: 1px solid rgba(245,240,240,0.06);
+      padding-left: 1.5rem;
+      transition: border-color 0.3s ease;
+    }
+
+    .process-step:hover {
+      border-left-color: #C41E3A;
+    }
+
+    .process-number {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 900;
+      font-size: 0.7rem;
+      color: #C41E3A;
+      letter-spacing: 0.2em;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Custom cursor — positioned via transform only (GPU compositor, zero layout cost) */
+    #cursor {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 10px;
+      height: 10px;
+      background: #C41E3A;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      will-change: transform;
+      transform: translate(-100vw, -100vh); /* off-screen until first mousemove */
+      transition: width 0.2s ease, height 0.2s ease, opacity 0.2s ease;
+    }
+
+    #cursor-ring { display: none; }
+
+    body:hover #cursor { opacity: 1; }
+
+    /* Grain texture — single fixed overlay instead of per-section ::after.
+       One SVG feTurbulence filter vs six = dramatically less paint work. */
+    .grain::after { display: none; }
+
+    #grain-overlay {
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 9996;
+    }
+
+    /* Hero background grid */
+    .bg-grid-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        100deg,
+        rgba(100, 116, 139, 0.12) 0%,
+        rgba(100, 116, 139, 0.12) 1px,
+        transparent 1px,
+        transparent 4%
+      );
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 20%, black 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, transparent 20%, black 80%);
+      animation: gridMove 40s linear infinite;
+      background-size: 200% 200%;
+    }
+
+    @keyframes gridMove {
+      0%   { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bg-grid { animation: none !important; }
+    }
+
+
+    /* Atmospheric gradient — fallback base behind the WebGL energy canvas.
+       Shows on its own if WebGL is unavailable. */
+    .hero-glow {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 50% 60%, rgba(196, 30, 58, 0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(196, 30, 58, 0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* WebGL crimson energy field — animated hero background */
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* The energy field replaces the grid in the hero — keep it clean */
+    #home .bg-grid-wrap { display: none; }
+
+
+    /* Nav scroll effect */
+    nav.scrolled {
+      background: rgba(13, 6, 8, 0.85) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(196, 30, 58, 0.15);
+    }
+
+    /* Animate on scroll */
+    .anim-fade-up {
+      opacity: 0;
+      transform: translateY(32px);
+      filter: blur(8px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .anim-fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    .anim-delay-1 { transition-delay: 0.1s; }
+    .anim-delay-2 { transition-delay: 0.2s; }
+    .anim-delay-3 { transition-delay: 0.3s; }
+    .anim-delay-4 { transition-delay: 0.4s; }
+    .anim-delay-5 { transition-delay: 0.5s; }
+
+    /* Hero wordmark animation */
+    .hero-wordmark {
+      opacity: 0;
+      transform: translateY(48px);
+      letter-spacing: 0.2em;
+      animation: heroIn 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+    }
+
+    @keyframes heroIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        letter-spacing: -0.01em;
+      }
+    }
+
+    .hero-sub {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+    }
+
+    .hero-cta {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+    }
+
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Service cards */
+    .service-card {
+      border: 1px solid rgba(245, 240, 240, 0.08);
+      background: rgba(7, 7, 9, 0.9);
+      transition: border-color 0.3s ease, transform 0.3s ease;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+      contain: layout style paint;
+    }
+
+    .service-card:hover {
+      border-color: rgba(196, 30, 58, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .service-card .card-glow {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, rgba(196, 30, 58, 0.13) 0%, rgba(196, 30, 58, 0.04) 45%, transparent 70%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: 0;
+    }
+
+    .service-card:hover .card-glow { opacity: 1; }
+    .service-card > *:not(.card-glow) { position: relative; z-index: 1; }
+
+    /* Portfolio placeholder cards */
+    .portfolio-card {
+      border: 1px dashed rgba(245, 240, 240, 0.12);
+      background: rgba(17, 5, 8, 0.4);
+      transition: border-color 0.3s ease;
+    }
+
+    .portfolio-card:hover {
+      border-color: rgba(196, 30, 58, 0.25);
+    }
+
+    /* Stat blocks */
+    .stat-block {
+      border-left: 2px solid rgba(196, 30, 58, 0.3);
+      transition: border-color 0.3s ease;
+    }
+
+    .stat-block:hover {
+      border-left-color: #C41E3A;
+    }
+
+    /* CTA buttons — modern frosted pills */
+    .btn-crimson, .btn-outline {
+      position: relative;
+      overflow: hidden;
+      z-index: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      padding: 14px 30px;
+      border-radius: 9999px;
+      transition: color 0.3s ease, transform 0.2s ease,
+                  border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    }
+
+    .btn-crimson {
+      background: #C41E3A;
+      color: #F5F0F0;
+      border: 1px solid #C41E3A;
+      box-shadow: 0 6px 22px -8px rgba(196, 30, 58, 0.55);
+    }
+
+    .btn-crimson::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: #F5F0F0;
+      transform: translateX(-101%);
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: -1;
+    }
+
+    .btn-crimson:hover {
+      color: #C41E3A;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px -8px rgba(196, 30, 58, 0.7);
+    }
+    .btn-crimson:hover::before { transform: translateX(0); }
+
+    /* Frosted glass secondary pill */
+    .btn-outline {
+      background: rgba(245, 240, 240, 0.05);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      color: #F5F0F0;
+      border: 1px solid rgba(245, 240, 240, 0.14);
+    }
+
+    .btn-outline:hover {
+      transform: translateY(-2px);
+      border-color: rgba(196, 30, 58, 0.6);
+      background: rgba(196, 30, 58, 0.1);
+    }
+
+    /* Section divider */
+    .section-divider {
+      width: 40px;
+      height: 2px;
+      background: #C41E3A;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Contact items */
+    .contact-item {
+      border-bottom: 1px solid rgba(245, 240, 240, 0.06);
+      padding: 1.25rem 0;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-item:hover {
+      border-bottom-color: rgba(196, 30, 58, 0.3);
+    }
+
+    /* Social placeholder circles */
+    .social-placeholder {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 240, 240, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s ease;
+    }
+
+    .social-placeholder:hover {
+      border-color: rgba(196, 30, 58, 0.4);
+    }
+
+    /* Mobile menu — always rendered; visibility/opacity drive the animation
+       so the overlay can fade + blur in/out (display:none can't transition). */
+    #mobile-menu {
+      display: flex;
+      position: fixed;
+      inset: 0;
+      background: rgba(13, 6, 8, 0.97);
+      z-index: 998;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2.5rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      -webkit-backdrop-filter: blur(0px);
+      backdrop-filter: blur(0px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0s linear 0.45s,
+                  backdrop-filter 0.45s ease;
+    }
+
+    #mobile-menu.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                  visibility 0s linear 0s,
+                  backdrop-filter 0.45s ease;
+    }
+
+    /* Each item starts below + faded; slides up when the menu opens */
+    #mobile-menu > * {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    #mobile-menu.open > * {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Stagger the entrance (delays only apply while open, so closing is a
+       clean simultaneous slide-down — snappy, not draggy) */
+    #mobile-menu.open > *:nth-child(1) { transition-delay: 0.12s; }
+    #mobile-menu.open > *:nth-child(2) { transition-delay: 0.19s; }
+    #mobile-menu.open > *:nth-child(3) { transition-delay: 0.26s; }
+    #mobile-menu.open > *:nth-child(4) { transition-delay: 0.33s; }
+    #mobile-menu.open > *:nth-child(5) { transition-delay: 0.42s; }
+
+    /* Keep the nav (and its hamburger→X button) above the full-screen menu
+       overlay so the X stays tappable to close. Menu overlay is z-index 998. */
+    #navbar { z-index: 999; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: #0d0608; }
+    ::-webkit-scrollbar-thumb { background: rgba(196, 30, 58, 0.4); border-radius: 2px; }
+
+    /* Selection */
+    ::selection { background: rgba(196, 30, 58, 0.3); color: #F5F0F0; }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .hero-wordmark, .hero-sub, .hero-cta {
+        opacity: 1 !important;
+        transform: none !important;
+        animation: none !important;
+        letter-spacing: -0.01em !important;
+      }
+      .anim-fade-up { opacity: 1 !important; transform: none !important; }
+      #cursor, #cursor-ring { display: none; }
+      body { cursor: auto; }
+    }
+
+    /* Nav link hover + active */
+    .nav-link {
+      position: relative;
+      color: #8A7A7D;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: #C41E3A;
+      transition: width 0.25s ease;
+    }
+
+    .nav-link:hover { color: #F5F0F0; }
+    .nav-link:hover::after { width: 100%; }
+
+    .nav-link.active { color: #F5F0F0; }
+    .nav-link.active::after { width: 100%; }
+
+    /* Process step reveal */
+    .process-step .step-desc {
+      transition: color 0.3s ease;
+    }
+    .process-step:hover .step-desc { color: #c8bfc1; }
+
+    .step-reveal-line {
+      width: 0;
+      height: 1px;
+      background: #C41E3A;
+      transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      margin-top: 1rem;
+    }
+    .process-step:hover .step-reveal-line { width: 36px; }
+
+    /* Mobile: hide custom cursor */
+    @media (hover: none) {
+      #cursor, #cursor-ring { display: none; }
+      body { cursor: auto; }
+    }
+
+    /* Warm gradient headings */
+    .gradient-heading {
+      background: linear-gradient(150deg, #F5F0F0 0%, #BFA89E 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Premium upgrades ─── */
+
+    /* 1. Hero outline wordmark — typographic depth layer */
+    .hero-outline-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 2;
+      user-select: none;
+    }
+
+    .hero-wordmark-outline {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5.5rem, 20vw, 16rem);
+      line-height: 0.88;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(196, 30, 58, 0.16);
+      letter-spacing: -0.01em;
+      opacity: 0;
+      animation: fadeUp 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+    }
+
+    /* 2. Bento service layout */
+    .services-bento {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      background: rgba(245, 240, 240, 0.04);
+    }
+
+    .services-bento-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1px;
+      background: rgba(245, 240, 240, 0.04);
+    }
+
+    @media (max-width: 600px) {
+      .services-bento-row { grid-template-columns: 1fr; }
+    }
+
+    .service-card--featured {
+      padding: 2.5rem 2rem;
+      min-height: 240px;
+    }
+
+    @media (min-width: 768px) {
+      .service-card--featured {
+        padding: 3.5rem 4rem;
+        min-height: 300px;
+      }
+    }
+
+    /* 3. Decorative background numbers in each card */
+    .service-card[data-num]::before {
+      content: attr(data-num);
+      position: absolute;
+      bottom: -0.18em;
+      right: 0.05em;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 13vw, 9.5rem);
+      color: rgba(245, 240, 240, 0.045);
+      line-height: 1;
+      pointer-events: none;
+      z-index: 0;
+      letter-spacing: -0.05em;
+      user-select: none;
+    }
+
+    /* 4. Process connecting line */
+    .process-connector {
+      position: relative;
+      height: 1px;
+      background: rgba(245, 240, 240, 0.05);
+      margin-bottom: 3rem;
+    }
+
+    .process-connector-fill {
+      position: absolute;
+      top: 0; left: 0;
+      height: 1px;
+      width: 0;
+      background: linear-gradient(to right, #C41E3A, rgba(196, 30, 58, 0.25));
+      transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .process-connector-fill.animated { width: 100%; }
+
+    /* 5. Stats section background text */
+    .stats-bg-text {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: clamp(5rem, 22vw, 18rem);
+      color: rgba(245, 240, 240, 0.022);
+      letter-spacing: -0.04em;
+      line-height: 1;
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      z-index: 0;
+    }
+
+    /* The full-bleed outline is a desktop depth layer — it needs the
+       two-column hero to sit off behind the left content. On mobile the
+       hero is single-column + centered, so instead of the floating version
+       we anchor a faint echo directly behind the real wordmark. */
+    @media (max-width: 1023px) {
+      .hero-outline-wrap { display: none; }
+
+      .hero-wordmark { position: relative; isolation: isolate; }
+      .hero-wordmark::before {
+        content: 'FORJE';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%) scale(1.3);
+        z-index: -1;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+        -webkit-text-stroke: 1px rgba(196, 30, 58, 0.16);
+        opacity: 0.55;
+        white-space: nowrap;
+        pointer-events: none;
+        user-select: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-outline-wrap { display: none; }
+      .process-connector-fill { transition: none !important; }
+      .hero-mockup-wrap .browser-mockup { animation: none !important; }
+    }
+
+    /* ── Browser mockup frames ── */
+    .browser-mockup {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 240, 240, 0.07);
+      background: #0a0a0c;
+      box-shadow:
+        0 0 0 1px rgba(196, 30, 58, 0.14),
+        0 40px 80px rgba(0, 0, 0, 0.55);
+    }
+
+    .browser-chrome {
+      background: #161618;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .browser-dots { display: flex; gap: 5px; flex-shrink: 0; }
+
+    .browser-dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+    }
+    .browser-dot--r { background: #FF5F57; }
+    .browser-dot--y { background: #FFBD2E; }
+    .browser-dot--g { background: #28CA41; }
+
+    .browser-url {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 4px;
+      padding: 4px 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.6rem;
+      color: rgba(245, 240, 240, 0.25);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .browser-body { position: relative; overflow: hidden; }
+
+    /* Hero mockup */
+    .hero-mockup-wrap {
+      position: relative; z-index: 5;
+      opacity: 0;
+      animation: fadeUp 1s cubic-bezier(0.16,1,0.3,1) 1.1s forwards;
+    }
+
+    .hero-mockup-wrap .browser-mockup {
+      box-shadow:
+        0 0 0 1px rgba(196, 30, 58, 0.2),
+        0 40px 100px rgba(0, 0, 0, 0.7),
+        0 0 60px rgba(196, 30, 58, 0.07);
+      animation: heroFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.4deg); }
+      50%       { transform: translateY(-10px) rotate(0.4deg); }
+    }
+
+    /* Mobile: show a compact floating mockup below the CTAs (desktop untouched).
+       Smaller frame + shorter body so it adds the techy vibe without crowding. */
+    @media (max-width: 1023px) {
+      .hero-mockup-wrap {
+        margin: 2.5rem auto 0;
+        max-width: 330px;
+        width: 100%;
+      }
+      .hero-mockup-wrap .browser-body {
+        height: clamp(150px, 40vw, 200px) !important;
+      }
+      .mockup-hint { display: none; }
+    }
+
+    /* ── Interactive mockup: cursor-reactive 3D tilt ──
+       JS drives rotateX/rotateY on .mockup-tilt via RAF lerp — no CSS
+       transition on the tilt (lerp IS the easing). Float keeps running on
+       .browser-mockup with no conflict. Tilt range: ±14deg. */
+    .hero-mockup-wrap {
+      perspective: 900px;
+    }
+
+    .mockup-tilt {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transform-origin: center center;
+    }
+
+    /* While tilting: intensify glow, pause the bob */
+    .hero-mockup-wrap.tilting .browser-mockup {
+      animation-play-state: paused;
+      box-shadow:
+        0 0 0 1px rgba(196, 30, 58, 0.42),
+        0 55px 130px rgba(0, 0, 0, 0.8),
+        0 0 100px rgba(196, 30, 58, 0.18);
+      transition: box-shadow 0.4s ease;
+    }
+
+    /* Sheen sweeps once when tilt begins */
+    .mockup-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(115deg,
+        transparent 32%,
+        rgba(245, 240, 240, 0.08) 47%,
+        rgba(245, 240, 240, 0.15) 50%,
+        rgba(245, 240, 240, 0.08) 53%,
+        transparent 68%);
+      transform: translateX(-130%);
+    }
+    .hero-mockup-wrap.tilting .mockup-sheen {
+      animation: sheenSweep 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes sheenSweep { to { transform: translateX(130%); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* Badge: In Progress → Live while tilting */
+    .mock-badge .badge-live { display: none; }
+    .hero-mockup-wrap.tilting .mock-badge {
+      background: rgba(40, 202, 65, 0.15) !important;
+      border-color: rgba(40, 202, 65, 0.5) !important;
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .hero-mockup-wrap.tilting .mock-badge .badge-progress { display: none; }
+    .hero-mockup-wrap.tilting .mock-badge .badge-live {
+      display: inline !important;
+      color: #28CA41 !important;
+    }
+
+    /* Invitation hint — fades once tilting starts */
+    .mockup-hint {
+      text-align: center;
+      margin-top: 0.95rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8A7A7D;
+      opacity: 0.5;
+      transition: opacity 0.5s ease;
+    }
+    .hero-mockup-wrap.tilting .mockup-hint { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mockup-tilt { will-change: auto !important; }
+      .mockup-sheen { display: none; }
+    }
+
+    /* Portfolio horizontal scroll */
+    .portfolio-scroll-outer {
+      margin: 3.5rem -1.5rem 0;
+    }
+    @media (min-width: 768px) {
+      .portfolio-scroll-outer { margin: 4rem -3rem 0; }
+    }
+
+    .portfolio-scroll-track {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      padding: 1rem 1.5rem 2.5rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+      user-select: none;
+      overscroll-behavior-x: contain;
+    }
+    .portfolio-scroll-track::-webkit-scrollbar { display: none; }
+    .portfolio-scroll-track.dragging { cursor: grabbing; }
+
+    @media (min-width: 768px) {
+      .portfolio-scroll-track { gap: 1.5rem; padding: 1rem 3rem 2.5rem; }
+    }
+
+    .portfolio-mockup-card {
+      flex-shrink: 0;
+      width: clamp(260px, 55vw, 400px);
+    }
+
+    .portfolio-mockup-card .browser-body {
+      height: clamp(160px, 28vw, 240px);
+    }
+
+    /* ── Touch / Mobile Optimizations ── */
+
+    /* Hide custom cursor on touch devices — they have no pointer */
+    @media (hover: none) and (pointer: coarse) {
+      body { cursor: auto; }
+      #cursor, #cursor-ring { display: none !important; }
+    }
+
+    .bg-grid { will-change: background-position; }
+
+    /* Portfolio: scroll-snap gives the "dedicated mobile" card-by-card feel */
+    .portfolio-scroll-track {
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+    }
+    .portfolio-mockup-card { scroll-snap-align: start; }
+
+    @media (max-width: 768px) {
+      /* Hero label: 0.3em letter-spacing causes awkward wrapping on mobile */
+      .hero-label { letter-spacing: 0.12em !important; }
+
+      /* Services featured card: desktop padding is too heavy on small screens */
+      .service-card--featured {
+        padding: 1.5rem 1.25rem !important;
+        min-height: 180px !important;
+      }
+
+      /* Stats bg text: scale it down so it doesn't dominate on mobile */
+      .stats-bg-text { font-size: clamp(3rem, 25vw, 7rem); }
+
+      /* Process connector is a horizontal line — meaningless in 1/2-col layout */
+      .process-connector { display: none; }
+
+      /* Portfolio cards: ~78vw so one shows fully with a peek of the next */
+      .portfolio-mockup-card { width: min(78vw, 300px); }
+      .portfolio-mockup-card .browser-body { height: clamp(130px, 32vw, 180px); }
+
+      /* Slow down bg-grid on mobile — heavy GPU work on small devices */
+      .bg-grid { animation-duration: 80s; }
+
+      /* Scroll hint label: hide arrow icon on mobile, keep text */
+      .scroll-hint svg { display: none; }
+    }
+
+    /* Drag-to-scroll hint */
+    .scroll-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-left: 1.5rem;
+      margin-top: 0.5rem;
+    }
+    @media (min-width: 768px) { .scroll-hint { padding-left: 3rem; } }
+
+    /* ============================================================
+       SCROLL-REACTIVE MOTION (JS-driven — universal + smooth)
+       Hero parallax is set via a rAF-throttled passive scroll
+       handler; section dividers "draw in" on first view through an
+       IntersectionObserver class toggle. Works in every browser and
+       is fully gated by prefers-reduced-motion (handled in JS).
+       ============================================================ */
+    /* will-change only on elements that are actively animating via rAF */
+    .hero-outline-wrap, .hero-glow { will-change: transform, opacity; }
+    .marquee-track { will-change: transform; }
+
+    /* Section accent lines draw themselves once, on first view.
+       js-draw collapses instantly (no transition → no flash); draw-ready
+       then enables the transition so only the 0→40 draw animates. */
+    .section-divider.js-draw { width: 0; opacity: 0.2; }
+    .section-divider.js-draw.draw-ready {
+      transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                  opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .section-divider.js-draw.drawn { width: 40px; opacity: 1; }
+
+    /* ── Service card flip interaction ── */
+    .service-flip-card { perspective: 1200px; cursor: pointer; }
+
+    .card-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .service-flip-card.flipped .card-inner { transform: rotateY(180deg); }
+
+    .card-front {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: rotateY(180deg);
+      background: #0d0608;
+      border: 1px solid rgba(196, 30, 58, 0.22);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .card-flip-hint {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(196, 30, 58, 0.55);
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .card-inner { transition: none !important; }
+    }
+
+    /* ── Section ambient bleed: hero energy leaks into each section ── */
+    .section-bleed {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      height: 420px;
+      background: radial-gradient(ellipse 65% 100% at 50% 0%, rgba(196, 30, 58, 0.055) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── Portfolio card border trace on scroll-in ── */
+    .portfolio-trace-border {
+      position: absolute;
+      inset: -1px;
+      border-radius: 10px;
+      pointer-events: none;
+      z-index: 10;
+    }
+    .portfolio-trace-border::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(196, 30, 58, 0.55);
+      clip-path: inset(0 100% 0 0 round 10px);
+      transition: clip-path 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .portfolio-trace-border.traced::after {
+      clip-path: inset(0 0% 0 0 round 10px);
+    }
+
+    /* ── Stat placeholder pulse while values are pending ── */
+    @keyframes statPulse {
+      0%, 100% { opacity: 0.35; }
+      50%       { opacity: 0.85; }
+    }
+    .stat-number[data-target=""] {
+      animation: statPulse 3s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stat-number[data-target=""] { animation: none; opacity: 0.6; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Single page-level grain overlay (replaces per-section ::after filters) -->
+  <div id="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Custom cursor -->
+  <div id="cursor" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" role="dialog" aria-label="Navigation menu">
+    <a href="#services" class="nav-link text-2xl" onclick="closeMobileMenu()">Services</a>
+    <a href="#about" class="nav-link text-2xl" onclick="closeMobileMenu()">About</a>
+    <a href="#portfolio" class="nav-link text-2xl" onclick="closeMobileMenu()">Portfolio</a>
+    <a href="#contact" class="nav-link text-2xl" onclick="closeMobileMenu()">Contact</a>
+    <a href="https://wa.me/9779768701762" target="_blank" rel="noopener noreferrer" class="btn-crimson mt-4">Let's Talk</a>
+  </div>
+
+  <!-- ─── NAV ─── -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 md:px-12 py-5" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <!-- Wordmark -->
+      <a href="#" class="font-heading font-black text-xl tracking-widest text-text-primary uppercase" style="letter-spacing: 0.25em;" aria-label="FORJE — Home">FORJE</a>
+
+      <!-- Desktop links -->
+      <div class="hidden md:flex items-center gap-10">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="https://wa.me/9779768701762" target="_blank" rel="noopener noreferrer" class="btn-crimson" style="padding: 10px 22px; font-size: 0.72rem;">Let's Talk</a>
+      </div>
+
+      <!-- Mobile hamburger -->
+      <button id="hamburger" class="md:hidden flex flex-col gap-1.5 cursor-pointer p-2" aria-label="Open navigation menu" aria-expanded="false">
+        <span class="block w-6 h-px bg-text-primary transition-all duration-300" id="ham-1"></span>
+        <span class="block w-6 h-px bg-text-primary transition-all duration-300" id="ham-2"></span>
+        <span class="block w-4 h-px bg-text-muted transition-all duration-300" id="ham-3"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section id="home" class="relative min-h-screen flex items-center grain overflow-hidden" style="background: #0d0608;">
+    <!-- Outline wordmark — full-bleed depth layer -->
+    <div class="hero-outline-wrap" aria-hidden="true">
+      <span class="hero-wordmark-outline">FORJE</span>
+    </div>
+
+    <div class="hero-glow"></div>
+
+    <!-- WebGL crimson energy field (falls back to .hero-glow if unsupported) -->
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+    <!-- Background grid (hidden in hero; energy field replaces it) -->
+    <div class="bg-grid-wrap" aria-hidden="true">
+      <div class="bg-grid"></div>
+    </div>
+
+    <div class="relative z-10 px-6 md:px-12 max-w-7xl mx-auto w-full py-16 lg:py-0">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+        <!-- Left: wordmark + tagline + CTAs -->
+        <div class="text-center lg:text-left">
+          <p class="hero-sub hero-label font-body text-text-muted tracking-widest uppercase text-xs mb-8" style="letter-spacing: 0.3em;">Web Design & Development Studio</p>
+
+          <h1 class="hero-wordmark gradient-heading font-heading font-black leading-none select-none"
+              style="font-size: clamp(3rem, 13vw, 9.5rem); line-height: 0.88;">
+            FORJE
+          </h1>
+
+          <p class="hero-sub font-body text-text-muted mt-8 leading-relaxed max-w-md mx-auto lg:mx-0"
+             style="font-size: clamp(0.95rem, 1.8vw, 1.05rem); animation-delay: 0.85s;">
+            Your website should do more than just exist.
+          </p>
+
+          <div class="hero-cta mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+            <a href="https://wa.me/9779768701762" target="_blank" rel="noopener noreferrer" class="btn-crimson">Let's Talk</a>
+            <a href="#services" class="btn-outline">What We Do</a>
+          </div>
+        </div>
+
+        <!-- Right: floating browser mockup (hover/tap to focus) -->
+        <div class="hero-mockup-wrap" id="heroMockup">
+          <div class="mockup-tilt">
+          <div class="browser-mockup">
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="browser-dot browser-dot--r"></div>
+                <div class="browser-dot browser-dot--y"></div>
+                <div class="browser-dot browser-dot--g"></div>
+              </div>
+              <div class="browser-url">forje-client-preview.com</div>
+            </div>
+            <div class="browser-body" style="height: clamp(220px, 28vw, 360px); background: #0a0a0c;">
+              <!-- Light sheen sweep on focus -->
+              <div class="mockup-sheen" aria-hidden="true"></div>
+              <!-- Mock website interior -->
+              <div style="padding: 1.5rem; height: 100%; display: flex; flex-direction: column; gap: 0.75rem;">
+                <!-- Nav mock -->
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                  <div style="width:44px; height:7px; background:rgba(245,240,240,0.18); border-radius:2px;"></div>
+                  <div style="display:flex; gap:6px;">
+                    <div style="width:28px; height:5px; background:rgba(245,240,240,0.07); border-radius:2px;"></div>
+                    <div style="width:28px; height:5px; background:rgba(245,240,240,0.07); border-radius:2px;"></div>
+                    <div style="width:28px; height:5px; background:rgba(245,240,240,0.07); border-radius:2px;"></div>
+                    <div style="width:36px; height:18px; background:#C41E3A; border-radius:2px; margin-left:4px;"></div>
+                  </div>
+                </div>
+                <!-- Hero text mock — live typewriter -->
+                <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:10px;">
+                  <div style="width:38%; height:5px; background:rgba(196,30,58,0.35); border-radius:2px;"></div>
+                  <div style="min-height:2.6em; display:flex; align-items:flex-start;">
+                    <p id="mockupTyperText" style="font-family:'Space Grotesk',sans-serif; font-size:0.7rem; color:#F5F0F0; line-height:1.45; margin:0;"></p><span id="mockupCursor" style="display:inline-block; width:1.5px; height:0.8em; background:#C41E3A; margin-left:2px; vertical-align:middle; animation:blink 0.85s steps(1) infinite;"></span>
+                  </div>
+                  <div style="display:flex; gap:6px; margin-top:2px;">
+                    <div style="width:60px; height:22px; background:#C41E3A; border-radius:2px;"></div>
+                    <div style="width:60px; height:22px; background:rgba(245,240,240,0.06); border-radius:2px; border:1px solid rgba(245,240,240,0.1);"></div>
+                  </div>
+                </div>
+                <!-- Card row mock -->
+                <div style="display:flex; gap:6px;">
+                  <div style="flex:1; height:42px; background:rgba(245,240,240,0.04); border-radius:3px; border:1px solid rgba(245,240,240,0.06);"></div>
+                  <div style="flex:1; height:42px; background:rgba(245,240,240,0.04); border-radius:3px; border:1px solid rgba(245,240,240,0.06);"></div>
+                  <div style="flex:1; height:42px; background:rgba(245,240,240,0.04); border-radius:3px; border:1px solid rgba(245,240,240,0.06);"></div>
+                </div>
+              </div>
+              <!-- Crimson glow inside mockup -->
+              <div style="position:absolute; bottom:-30px; left:50%; transform:translateX(-50%); width:70%; height:60%; background:radial-gradient(ellipse, rgba(196,30,58,0.1) 0%, transparent 70%); pointer-events:none;"></div>
+              <!-- Badge (flips to "Live" on focus) -->
+              <div class="mock-badge" style="position:absolute; top:10px; right:10px; background:rgba(196,30,58,0.12); border:1px solid rgba(196,30,58,0.28); padding:3px 8px; border-radius:2px; transition: background 0.4s ease, border-color 0.4s ease;">
+                <span class="badge-progress" style="font-family:'Space Grotesk',sans-serif; font-size:0.52rem; letter-spacing:0.15em; text-transform:uppercase; color:#C41E3A;">In Progress</span>
+                <span class="badge-live" style="font-family:'Space Grotesk',sans-serif; font-size:0.52rem; letter-spacing:0.15em; text-transform:uppercase;">● Live</span>
+              </div>
+            </div>
+          </div>
+          </div><!-- /.mockup-tilt -->
+          <p class="mockup-hint" aria-hidden="true">Hover · Tap to focus</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-8 md:left-12 hero-cta" style="animation-delay: 1.4s;" aria-hidden="true">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+        <div style="width:1px; height:48px; background:linear-gradient(to bottom, rgba(196,30,58,0.7), transparent);"></div>
+        <span class="font-body text-text-muted" style="font-size:0.65rem; letter-spacing:0.25em; text-transform:uppercase; writing-mode:vertical-rl; transform:rotate(180deg); opacity:0.5;">Scroll</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MARQUEE ─── -->
+  <div class="marquee-outer" aria-label="Services ticker" role="marquee">
+    <div class="marquee-track">
+      <!-- Two copies for seamless loop -->
+      <div class="marquee-item">Web Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Development <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Site Maintenance <span class="marquee-dot"></span></div>
+      <div class="marquee-item">FORJE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Built Different <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Web Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Development <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Site Maintenance <span class="marquee-dot"></span></div>
+      <div class="marquee-item">FORJE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Built Different <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Web Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Development <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Site Maintenance <span class="marquee-dot"></span></div>
+      <div class="marquee-item">FORJE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Built Different <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Web Design <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Development <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Site Maintenance <span class="marquee-dot"></span></div>
+      <div class="marquee-item">FORJE <span class="marquee-dot"></span></div>
+      <div class="marquee-item">Built Different <span class="marquee-dot"></span></div>
+    </div>
+  </div>
+
+  <!-- ─── SERVICES ─── -->
+  <section id="services" style="background: #070709;" class="relative grain py-16 md:py-28 lg:py-36 px-6 md:px-12">
+    <div class="section-bleed" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto" style="position: relative; z-index: 1;">
+
+      <!-- Section header -->
+      <div class="mb-16 anim-fade-up">
+        <div class="section-divider"></div>
+        <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-3" style="letter-spacing: 0.25em;">What We Do</p>
+        <h2 class="gradient-heading font-heading font-black leading-tight" style="font-size: clamp(2rem, 7vw, 5.5rem); letter-spacing: -0.02em;">
+          Services
+        </h2>
+      </div>
+
+      <!-- Bento cards -->
+      <div class="services-bento">
+
+        <!-- Card 1: Web Design — featured flip card -->
+        <div class="service-card service-flip-card anim-fade-up anim-delay-1" data-num="01" style="background: #070709; padding: 0;">
+          <div class="card-glow" aria-hidden="true"></div>
+          <div class="card-inner">
+            <!-- Front -->
+            <div class="card-front" style="padding: clamp(1.5rem,4vw,3.5rem) clamp(1.25rem,4vw,4rem); min-height: 240px; display: flex; flex-direction: column;">
+              <div style="margin-bottom: 1.5rem;" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/>
+                </svg>
+              </div>
+              <h3 class="gradient-heading font-heading font-black leading-none" style="font-size: clamp(1.5rem, 6vw, 3.8rem); letter-spacing: -0.02em;">Web Design</h3>
+              <div style="margin-top: auto; padding-top: 2rem; display: flex; align-items: center; justify-content: space-between;">
+                <div class="card-flip-hint">
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+                  <span>Tap to explore</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <span class="font-body text-xs font-medium" style="letter-spacing: 0.15em; color: #C41E3A;">01</span>
+                  <div style="width: 32px; height: 1px; background: #C41E3A;"></div>
+                </div>
+              </div>
+            </div>
+            <!-- Back -->
+            <div class="card-back" style="padding: clamp(1.5rem,4vw,3.5rem) clamp(1.25rem,4vw,4rem);">
+              <h3 class="gradient-heading font-heading font-black" style="font-size: clamp(1.2rem,3vw,2rem); letter-spacing: -0.02em; margin-bottom: 1rem;">Web Design</h3>
+              <div style="width: 28px; height: 1px; background: #C41E3A; margin-bottom: 1.25rem;"></div>
+              <p class="font-body text-text-muted" style="font-size: 0.95rem; line-height: 1.85;">
+                Purposeful layouts, thoughtful typography, and visual identities that turn visitors into believers. Every pixel earns its place.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom row: two equal cards -->
+        <div class="services-bento-row">
+
+          <!-- Card 2: Web Development — flip card -->
+          <div class="service-card service-flip-card anim-fade-up anim-delay-2" data-num="02" style="background: #070709; padding: 0;">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-inner">
+              <!-- Front -->
+              <div class="card-front" style="padding: clamp(1.5rem,4vw,2.5rem); min-height: 260px; display: flex; flex-direction: column;">
+                <div style="margin-bottom: 1.5rem;" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                </div>
+                <h3 class="font-heading font-bold text-text-primary text-xl">Web Development</h3>
+                <div style="margin-top: auto; padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                  <div class="card-flip-hint">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+                    <span>Tap to explore</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="font-size: 0.65rem; letter-spacing: 0.2em; color: #C41E3A;">02</span>
+                    <div style="width: 24px; height: 1px; background: #C41E3A;"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="card-back" style="padding: clamp(1.5rem,4vw,2.5rem);">
+                <h3 class="font-heading font-bold text-text-primary" style="font-size: 1.15rem; margin-bottom: 0.75rem;">Web Development</h3>
+                <div style="width: 24px; height: 1px; background: #C41E3A; margin-bottom: 1rem;"></div>
+                <p class="font-body text-text-muted text-sm" style="line-height: 1.8;">
+                  Clean, fast, and reliable builds. Sites that load in an instant, work on every device, and hold up when traffic hits.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Site Maintenance — flip card -->
+          <div class="service-card service-flip-card anim-fade-up anim-delay-3" data-num="03" style="background: #070709; padding: 0;">
+            <div class="card-glow" aria-hidden="true"></div>
+            <div class="card-inner">
+              <!-- Front -->
+              <div class="card-front" style="padding: clamp(1.5rem,4vw,2.5rem); min-height: 260px; display: flex; flex-direction: column;">
+                <div style="margin-bottom: 1.5rem;" aria-hidden="true">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#C41E3A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  </svg>
+                </div>
+                <h3 class="font-heading font-bold text-text-primary text-xl">Site Maintenance</h3>
+                <div style="margin-top: auto; padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between;">
+                  <div class="card-flip-hint">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+                    <span>Tap to explore</span>
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 0.4rem;">
+                    <span style="font-size: 0.65rem; letter-spacing: 0.2em; color: #C41E3A;">03</span>
+                    <div style="width: 24px; height: 1px; background: #C41E3A;"></div>
+                  </div>
+                </div>
+              </div>
+              <!-- Back -->
+              <div class="card-back" style="padding: clamp(1.5rem,4vw,2.5rem);">
+                <h3 class="font-heading font-bold text-text-primary" style="font-size: 1.15rem; margin-bottom: 0.75rem;">Site Maintenance</h3>
+                <div style="width: 24px; height: 1px; background: #C41E3A; margin-bottom: 1rem;"></div>
+                <p class="font-body text-text-muted text-sm" style="line-height: 1.8;">
+                  Your site stays sharp after launch. Updates, fixes, performance checks — we keep it running like it's day one, always.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- ─── ABOUT ─── -->
+  <section id="about" style="background: #060608;" class="relative grain py-16 md:py-28 lg:py-36 px-6 md:px-12">
+    <div class="section-bleed" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto" style="position: relative; z-index: 1;">
+
+      <!-- Studio story -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start mb-14 md:mb-24">
+        <div class="anim-fade-up">
+          <div class="section-divider"></div>
+          <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-3" style="letter-spacing: 0.25em;">The Studio</p>
+          <h2 class="gradient-heading font-heading font-black leading-tight" style="font-size: clamp(2rem, 7vw, 5.5rem); letter-spacing: -0.02em;">
+            Why FORJE
+          </h2>
+        </div>
+        <div class="anim-fade-up anim-delay-2 flex flex-col gap-6 justify-center">
+          <p class="font-body leading-relaxed" style="color: #c8bfc1; font-size: 1.05rem;">
+            Most websites exist to fill a gap — a box checked on a to-do list. We think that's a waste. A website is the first thing a client sees, the last thing they remember, and the only salesperson that never sleeps.
+          </p>
+          <p class="font-body leading-relaxed" style="color: #8A7A7D; font-size: 0.95rem;">
+            FORJE Studios was built on one idea: that a small studio can outcraft a large agency when every decision is made with intent. We don't take on projects we can't care about. We build things that deserve to exist.
+          </p>
+          <!-- Founder card -->
+          <div class="flex items-center gap-4 mt-4">
+            <div style="width: 46px; height: 46px; border-radius: 50%; background: rgba(196,30,58,0.10); border: 1px solid rgba(196,30,58,0.28); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+              <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 900; color: #C41E3A; font-size: 1rem;">A</span>
+            </div>
+            <div>
+              <p style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; color: #F5F0F0; font-size: 0.95rem; line-height: 1.2;">Aniket Rasailee</p>
+              <p style="font-family: 'Space Grotesk', sans-serif; font-size: 0.7rem; color: #8A7A7D; letter-spacing: 0.18em; text-transform: uppercase; margin-top: 0.25rem;">Founder · Chitwan, Nepal</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Process steps -->
+      <div class="anim-fade-up">
+        <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-12" style="letter-spacing: 0.25em;">How We Work</p>
+      </div>
+
+      <!-- Crimson line grows left→right on scroll -->
+      <div class="process-connector">
+        <div class="process-connector-fill"></div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+        <div class="process-step anim-fade-up anim-delay-1">
+          <p class="process-number">01 — Discovery</p>
+          <h3 class="font-heading font-bold text-text-primary text-lg mb-3">We Listen First</h3>
+          <p class="step-desc font-body text-text-muted text-sm" style="line-height:1.75;">We start by understanding your business, your audience, and what success actually looks like for you — before touching a single design tool.</p>
+          <div class="step-reveal-line"></div>
+        </div>
+
+        <div class="process-step anim-fade-up anim-delay-2">
+          <p class="process-number">02 — Design</p>
+          <h3 class="font-heading font-bold text-text-primary text-lg mb-3">Built to Convert</h3>
+          <p class="step-desc font-body text-text-muted text-sm" style="line-height:1.75;">Every layout decision has a reason. We design for clarity, trust, and action — not just aesthetics. You'll see the logic behind every choice.</p>
+          <div class="step-reveal-line"></div>
+        </div>
+
+        <div class="process-step anim-fade-up anim-delay-3">
+          <p class="process-number">03 — Build</p>
+          <h3 class="font-heading font-bold text-text-primary text-lg mb-3">Clean & Fast</h3>
+          <p class="step-desc font-body text-text-muted text-sm" style="line-height:1.75;">We write tight, performant code. Your site loads fast, works on every device, and doesn't break six months after launch because someone used a bloated template.</p>
+          <div class="step-reveal-line"></div>
+        </div>
+
+        <div class="process-step anim-fade-up anim-delay-4">
+          <p class="process-number">04 — Launch</p>
+          <h3 class="font-heading font-bold text-text-primary text-lg mb-3">You Stay in Control</h3>
+          <p class="step-desc font-body text-text-muted text-sm" style="line-height:1.75;">We hand off with full documentation and stay available for maintenance. You're never left holding something you don't understand.</p>
+          <div class="step-reveal-line"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PORTFOLIO ─── -->
+  <section id="portfolio" style="background: #070709;" class="relative grain py-16 md:py-28 lg:py-36 px-6 md:px-12">
+    <div class="section-bleed" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto" style="position: relative; z-index: 1;">
+
+      <!-- Section header -->
+      <div class="mb-6 anim-fade-up flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+        <div>
+          <div class="section-divider"></div>
+          <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-3" style="letter-spacing: 0.25em;">Case Studies</p>
+          <h2 class="gradient-heading font-heading font-black leading-tight" style="font-size: clamp(2rem, 7vw, 5.5rem); letter-spacing: -0.02em;">
+            Our Work
+          </h2>
+        </div>
+        <p class="font-body text-text-muted text-sm max-w-xs leading-relaxed anim-fade-up anim-delay-1">
+          Currently crafting something worth showing. First project drops soon.
+        </p>
+      </div>
+
+      <!-- Horizontal scroll mockup cards -->
+      <div class="portfolio-scroll-outer anim-fade-up anim-delay-1">
+        <div class="portfolio-scroll-track" id="portfolioTrack">
+
+          <!-- Card 01 — dark editorial -->
+          <div class="portfolio-mockup-card browser-mockup" style="position: relative;">
+            <div class="portfolio-trace-border" aria-hidden="true"></div>
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="browser-dot browser-dot--r"></div>
+                <div class="browser-dot browser-dot--y"></div>
+                <div class="browser-dot browser-dot--g"></div>
+              </div>
+              <div class="browser-url">project-01.forje.studio</div>
+            </div>
+            <div class="browser-body">
+              <div style="background:#0d0d0f; height:100%; padding:1.25rem; display:flex; flex-direction:column; gap:0.6rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="width:36px; height:6px; background:rgba(245,240,240,0.2); border-radius:2px;"></div>
+                  <div style="width:50px; height:16px; background:#C41E3A; border-radius:2px;"></div>
+                </div>
+                <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:6px;">
+                  <div style="width:55%; height:18px; background:rgba(245,240,240,0.15); border-radius:2px;"></div>
+                  <div style="width:75%; height:18px; background:rgba(245,240,240,0.1); border-radius:2px;"></div>
+                  <div style="width:40%; height:10px; background:rgba(245,240,240,0.05); border-radius:2px; margin-top:4px;"></div>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:5px;">
+                  <div style="height:32px; background:rgba(196,30,58,0.08); border:1px solid rgba(196,30,58,0.2); border-radius:3px;"></div>
+                  <div style="height:32px; background:rgba(245,240,240,0.04); border:1px solid rgba(245,240,240,0.06); border-radius:3px;"></div>
+                </div>
+              </div>
+              <div style="position:absolute; bottom:-20px; left:40%; width:50%; height:50%; background:radial-gradient(ellipse, rgba(196,30,58,0.12) 0%, transparent 70%); pointer-events:none;"></div>
+              <div style="position:absolute; top:10px; right:10px; background:rgba(196,30,58,0.1); border:1px solid rgba(196,30,58,0.25); padding:2px 7px; border-radius:2px;">
+                <span style="font-family:'Space Grotesk',sans-serif; font-size:0.52rem; letter-spacing:0.12em; text-transform:uppercase; color:#C41E3A;">Under Wraps</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 02 — brand studio -->
+          <div class="portfolio-mockup-card browser-mockup" style="position: relative;">
+            <div class="portfolio-trace-border" aria-hidden="true"></div>
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="browser-dot browser-dot--r"></div>
+                <div class="browser-dot browser-dot--y"></div>
+                <div class="browser-dot browser-dot--g"></div>
+              </div>
+              <div class="browser-url">project-02.forje.studio</div>
+            </div>
+            <div class="browser-body">
+              <div style="background:#060c0d; height:100%; display:flex;">
+                <!-- Sidebar -->
+                <div style="width:28%; background:rgba(13,148,136,0.06); border-right:1px solid rgba(13,148,136,0.12); padding:1rem 0.75rem; display:flex; flex-direction:column; gap:8px;">
+                  <div style="width:70%; height:7px; background:rgba(245,240,240,0.15); border-radius:2px;"></div>
+                  <div style="height:1px; background:rgba(245,240,240,0.05); margin:4px 0;"></div>
+                  <div style="width:85%; height:5px; background:rgba(13,148,136,0.4); border-radius:2px;"></div>
+                  <div style="width:75%; height:5px; background:rgba(245,240,240,0.06); border-radius:2px;"></div>
+                  <div style="width:80%; height:5px; background:rgba(245,240,240,0.06); border-radius:2px;"></div>
+                  <div style="width:65%; height:5px; background:rgba(245,240,240,0.06); border-radius:2px;"></div>
+                </div>
+                <!-- Main -->
+                <div style="flex:1; padding:1.25rem; display:flex; flex-direction:column; gap:8px;">
+                  <div style="width:50%; height:14px; background:rgba(245,240,240,0.12); border-radius:2px;"></div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; flex:1;">
+                    <div style="background:rgba(13,148,136,0.08); border:1px solid rgba(13,148,136,0.15); border-radius:4px;"></div>
+                    <div style="background:rgba(245,240,240,0.03); border:1px solid rgba(245,240,240,0.06); border-radius:4px;"></div>
+                    <div style="background:rgba(245,240,240,0.03); border:1px solid rgba(245,240,240,0.06); border-radius:4px;"></div>
+                    <div style="background:rgba(13,148,136,0.05); border:1px solid rgba(13,148,136,0.1); border-radius:4px;"></div>
+                  </div>
+                </div>
+              </div>
+              <div style="position:absolute; top:10px; right:10px; background:rgba(13,148,136,0.1); border:1px solid rgba(13,148,136,0.25); padding:2px 7px; border-radius:2px;">
+                <span style="font-family:'Space Grotesk',sans-serif; font-size:0.52rem; letter-spacing:0.12em; text-transform:uppercase; color:#0d9488;">In Progress</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 03 — saas/product -->
+          <div class="portfolio-mockup-card browser-mockup" style="position: relative;">
+            <div class="portfolio-trace-border" aria-hidden="true"></div>
+            <div class="browser-chrome">
+              <div class="browser-dots">
+                <div class="browser-dot browser-dot--r"></div>
+                <div class="browser-dot browser-dot--y"></div>
+                <div class="browser-dot browser-dot--g"></div>
+              </div>
+              <div class="browser-url">project-03.forje.studio</div>
+            </div>
+            <div class="browser-body">
+              <div style="background:#08080e; height:100%; padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div style="width:38px; height:6px; background:rgba(245,240,240,0.18); border-radius:2px;"></div>
+                  <div style="display:flex; gap:5px;">
+                    <div style="width:22px; height:5px; background:rgba(245,240,240,0.07); border-radius:2px;"></div>
+                    <div style="width:22px; height:5px; background:rgba(245,240,240,0.07); border-radius:2px;"></div>
+                    <div style="width:30px; height:18px; background:rgba(99,102,241,0.4); border-radius:2px; border:1px solid rgba(99,102,241,0.5);"></div>
+                  </div>
+                </div>
+                <div style="flex:1; display:flex; flex-direction:column; justify-content:center; gap:7px;">
+                  <div style="width:40%; height:8px; background:rgba(99,102,241,0.3); border-radius:2px;"></div>
+                  <div style="width:70%; height:20px; background:rgba(245,240,240,0.12); border-radius:2px;"></div>
+                  <div style="width:55%; height:20px; background:rgba(245,240,240,0.07); border-radius:2px;"></div>
+                  <div style="display:flex; gap:5px; margin-top:6px;">
+                    <div style="width:64px; height:24px; background:rgba(99,102,241,0.5); border-radius:2px;"></div>
+                  </div>
+                </div>
+                <div style="display:flex; gap:5px;">
+                  <div style="flex:1; height:28px; background:rgba(99,102,241,0.06); border:1px solid rgba(99,102,241,0.12); border-radius:3px;"></div>
+                  <div style="flex:1; height:28px; background:rgba(99,102,241,0.06); border:1px solid rgba(99,102,241,0.12); border-radius:3px;"></div>
+                  <div style="flex:1; height:28px; background:rgba(99,102,241,0.06); border:1px solid rgba(99,102,241,0.12); border-radius:3px;"></div>
+                </div>
+              </div>
+              <div style="position:absolute; bottom:-20px; right:20%; width:40%; height:50%; background:radial-gradient(ellipse, rgba(99,102,241,0.1) 0%, transparent 70%); pointer-events:none;"></div>
+              <div style="position:absolute; top:10px; right:10px; background:rgba(99,102,241,0.1); border:1px solid rgba(99,102,241,0.25); padding:2px 7px; border-radius:2px;">
+                <span style="font-family:'Space Grotesk',sans-serif; font-size:0.52rem; letter-spacing:0.12em; text-transform:uppercase; color:#818cf8;">Coming Soon</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Drag hint -->
+        <div class="scroll-hint">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8A7A7D" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <span class="font-body text-text-muted" style="font-size:0.65rem; letter-spacing:0.15em; text-transform:uppercase; opacity:0.5;">Drag to explore</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── STATS ─── -->
+  <section style="background: #060608; border-top: 1px solid rgba(196,30,58,0.1); border-bottom: 1px solid rgba(196,30,58,0.1); position: relative; overflow: hidden;" class="grain py-24 md:py-36 px-6 md:px-12">
+    <div class="section-bleed" aria-hidden="true"></div>
+
+    <!-- Giant background word -->
+    <div class="stats-bg-text" aria-hidden="true">PROOF</div>
+
+    <div class="max-w-7xl mx-auto" style="position: relative; z-index: 1;">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 md:divide-x md:divide-white/5">
+
+        <div class="stat-block pl-6 anim-fade-up anim-delay-1">
+          <p class="stat-number font-heading font-black text-text-primary" data-target="" style="font-size: clamp(3rem, 10vw, 7.5rem); line-height: 1; letter-spacing: -0.03em;">—</p>
+          <p class="font-body text-text-muted text-xs tracking-widest uppercase mt-3" style="letter-spacing: 0.2em;">Projects Delivered</p>
+        </div>
+
+        <div class="stat-block pl-6 md:pl-16 anim-fade-up anim-delay-2">
+          <p class="stat-number font-heading font-black text-text-primary" data-target="" style="font-size: clamp(3rem, 10vw, 7.5rem); line-height: 1; letter-spacing: -0.03em;">—</p>
+          <p class="font-body text-text-muted text-xs tracking-widest uppercase mt-3" style="letter-spacing: 0.2em;">Happy Clients</p>
+        </div>
+
+        <div class="stat-block pl-6 md:pl-16 anim-fade-up anim-delay-3">
+          <p class="stat-number font-heading font-black text-text-primary" data-target="" style="font-size: clamp(3rem, 10vw, 7.5rem); line-height: 1; letter-spacing: -0.03em;">—</p>
+          <p class="font-body text-text-muted text-xs tracking-widest uppercase mt-3" style="letter-spacing: 0.2em;">Sites Maintained</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT ─── -->
+  <section id="contact" style="background: #070709;" class="relative grain py-16 md:py-28 lg:py-36 px-6 md:px-12">
+    <div class="section-bleed" aria-hidden="true"></div>
+    <div class="max-w-7xl mx-auto" style="position: relative; z-index: 1;">
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
+
+        <!-- Left -->
+        <div>
+          <div class="anim-fade-up">
+            <div class="section-divider"></div>
+            <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-3" style="letter-spacing: 0.25em;">Get in Touch</p>
+            <h2 class="gradient-heading font-heading font-black leading-tight" style="font-size: clamp(2rem, 7vw, 5.5rem); letter-spacing: -0.02em;">
+              Let's Talk.
+            </h2>
+          </div>
+          <p class="font-body text-text-muted leading-relaxed mt-6 max-w-sm anim-fade-up anim-delay-1" style="font-size: 1rem;">
+            Got a project in mind? Or just want to know what a proper website could do for you? Either way — reach out.
+          </p>
+
+          <a href="https://wa.me/9779768701762" target="_blank" rel="noopener noreferrer" class="btn-crimson mt-10 inline-block anim-fade-up anim-delay-2">
+            Message on WhatsApp
+          </a>
+        </div>
+
+        <!-- Right: contact details -->
+        <div class="anim-fade-up anim-delay-2">
+
+          <!-- Location -->
+          <div class="contact-item">
+            <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-1" style="letter-spacing: 0.2em;">Based In</p>
+            <p class="font-heading font-bold text-text-primary text-xl" style="color: #F5F0F0;">Chitwan, Nepal</p>
+          </div>
+
+          <!-- WhatsApp -->
+          <div class="contact-item">
+            <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-1" style="letter-spacing: 0.2em;">WhatsApp</p>
+            <a href="https://wa.me/9779768701762" target="_blank" rel="noopener noreferrer"
+               class="font-heading font-bold text-text-primary text-xl hover:text-crimson transition-colors duration-200 cursor-pointer"
+               style="color: #F5F0F0;">
+              +977 9768701762
+            </a>
+          </div>
+
+          <!-- Email -->
+          <div class="contact-item">
+            <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-1" style="letter-spacing: 0.2em;">Email</p>
+            <a href="mailto:forjestudios@gmail.com"
+               class="font-heading font-bold text-text-primary text-xl hover:text-crimson transition-colors duration-200 cursor-pointer"
+               style="color: #F5F0F0;">
+              forjestudios@gmail.com
+            </a>
+          </div>
+
+          <!-- Socials placeholder -->
+          <div class="contact-item">
+            <p class="font-body text-text-muted text-xs tracking-widest uppercase mb-4" style="letter-spacing: 0.2em;">Socials</p>
+            <div class="flex items-center gap-4">
+              <div class="social-placeholder" aria-label="Social link coming soon" title="Coming soon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(138,122,125,0.4)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="social-placeholder" aria-label="Social link coming soon" title="Coming soon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(138,122,125,0.4)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <div class="social-placeholder" aria-label="Social link coming soon" title="Coming soon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(138,122,125,0.4)" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              </div>
+              <span class="font-body text-text-muted text-xs tracking-wider" style="opacity: 0.4; letter-spacing: 0.1em;">Coming Soon</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer style="background: #060608; border-top: 1px solid rgba(245,240,240,0.05);" class="py-10 px-6 md:px-12">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <a href="#" class="font-heading font-black text-text-primary tracking-widest" style="letter-spacing: 0.25em; font-size: 1.1rem;">FORJE</a>
+        <span class="font-body text-text-muted" style="font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.45;">Studios · Chitwan, Nepal</span>
+      </div>
+
+      <p class="font-body text-text-muted text-xs text-center" style="opacity: 0.5; letter-spacing: 0.05em;">
+        Your website should do more than just exist.
+      </p>
+
+      <p class="font-body text-text-muted text-xs" style="opacity: 0.4;">
+        &copy; 2025 FORJE. All rights reserved.
+      </p>
+
+    </div>
+  </footer>
+
+  <!-- ─── JS ─── -->
+  <script>
+    // Custom cursor — GPU-composited via transform (no left/top → no layout reflow)
+    const cursor = document.getElementById('cursor');
+    let cursorX = -100, cursorY = -100;
+
+    document.addEventListener('mousemove', (e) => {
+      cursorX = e.clientX;
+      cursorY = e.clientY;
+      cursor.style.transform = `translate(${cursorX - 5}px, ${cursorY - 5}px)`;
+    }, { passive: true });
+
+    // Cursor grow on hover
+    document.querySelectorAll('a, button, .service-card, .portfolio-card').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.width = '18px';
+        cursor.style.height = '18px';
+        cursor.style.opacity = '0.6';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.width = '10px';
+        cursor.style.height = '10px';
+        cursor.style.opacity = '1';
+      });
+    });
+
+    // Service card glow — rAF-throttled so it never blocks the main thread
+    let glowPending = false, glowEl = null, glowX = 0, glowY = 0;
+    document.querySelectorAll('.service-card').forEach(card => {
+      const glow = card.querySelector('.card-glow');
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        glowEl = glow;
+        glowX   = e.clientX - rect.left;
+        glowY   = e.clientY - rect.top;
+        if (!glowPending) {
+          glowPending = true;
+          requestAnimationFrame(() => {
+            glowEl.style.left = glowX + 'px';
+            glowEl.style.top  = glowY + 'px';
+            glowPending = false;
+          });
+        }
+      }, { passive: true });
+    });
+
+    // Single consolidated scroll handler — progress bar + nav state
+    const scrollBar = document.getElementById('scroll-progress');
+    const navbar    = document.getElementById('navbar');
+    const docEl     = document.documentElement;
+
+    window.addEventListener('scroll', () => {
+      const sy  = window.scrollY;
+      const dh  = docEl.scrollHeight - window.innerHeight;
+      scrollBar.style.width = (dh > 0 ? (sy / dh) * 100 : 0) + '%';
+      navbar.classList.toggle('scrolled', sy > 40);
+    }, { passive: true });
+
+    // Mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const ham1 = document.getElementById('ham-1');
+    const ham2 = document.getElementById('ham-2');
+    const ham3 = document.getElementById('ham-3');
+    let menuOpen = false;
+
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      hamburger.setAttribute('aria-expanded', menuOpen);
+      if (menuOpen) {
+        mobileMenu.classList.add('open');
+        ham1.style.transform = 'translateY(6px) rotate(45deg)';
+        ham2.style.opacity = '0';
+        ham3.style.transform = 'translateY(-6px) rotate(-45deg)';
+        ham3.style.width = '24px';
+        document.body.style.overflow = 'hidden';
+      } else {
+        closeMobileMenu();
+      }
+    });
+
+    function closeMobileMenu() {
+      menuOpen = false;
+      hamburger.setAttribute('aria-expanded', 'false');
+      mobileMenu.classList.remove('open');
+      ham1.style.transform = '';
+      ham2.style.opacity = '';
+      ham3.style.transform = '';
+      ham3.style.width = '';
+      document.body.style.overflow = '';
+    }
+    window.closeMobileMenu = closeMobileMenu;
+
+    // Scroll animations
+    const animEls = document.querySelectorAll('.anim-fade-up');
+    const scrollObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          scrollObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    animEls.forEach(el => scrollObserver.observe(el));
+
+    // Nav active section highlight
+    const sections = document.querySelectorAll('section[id], footer');
+    const navLinks = document.querySelectorAll('nav .nav-link');
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + id) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.3 });
+
+    sections.forEach(s => sectionObserver.observe(s));
+
+    // Stats count-up — fires when real numbers are set in data-target
+    function countUp(el, target, duration = 1800) {
+      const start = performance.now();
+      const update = (now) => {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(eased * target) + (el.dataset.suffix || '+');
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.querySelectorAll('.stat-number').forEach(el => {
+          const target = parseInt(el.dataset.target, 10);
+          if (!isNaN(target) && target > 0) countUp(el, target);
+        });
+        statsObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.4 });
+
+    const statsSection = document.querySelector('.stat-block')?.closest('section');
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // Portfolio drag-to-scroll
+    const track = document.getElementById('portfolioTrack');
+    if (track) {
+      let isDown = false, startX, scrollLeft;
+      track.addEventListener('mousedown', e => { isDown = true; track.classList.add('dragging'); startX = e.pageX - track.offsetLeft; scrollLeft = track.scrollLeft; });
+      track.addEventListener('mouseleave', () => { isDown = false; track.classList.remove('dragging'); });
+      track.addEventListener('mouseup', () => { isDown = false; track.classList.remove('dragging'); });
+      track.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); const x = e.pageX - track.offsetLeft; track.scrollLeft = scrollLeft - (x - startX) * 1.4; });
+    }
+
+    // Process connector — crimson line grows left→right on scroll
+    const connectorFill = document.querySelector('.process-connector-fill');
+    if (connectorFill) {
+      const connObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            connectorFill.classList.add('animated');
+            connObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      connObs.observe(connectorFill.parentElement);
+    }
+
+    // Service card flip — tap/click toggles front ↔ back
+    document.querySelectorAll('.service-flip-card').forEach(card => {
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+    });
+
+    // Hero mockup — typewriter cycling through phrases inside the browser screen
+    (function initMockupTyper() {
+      const textEl   = document.getElementById('mockupTyperText');
+      const cursorEl = document.getElementById('mockupCursor');
+      if (!textEl) return;
+
+      const phrases = ['Hello.', 'Welcome to your new website.', 'Built different.', 'Built by FORJE.'];
+      let pi = 0, ci = 0, deleting = false;
+
+      function tick() {
+        const word = phrases[pi];
+        if (!deleting) {
+          ci++;
+          textEl.textContent = word.slice(0, ci);
+          if (ci === word.length) {
+            setTimeout(() => { deleting = true; tick(); }, 1600);
+            return;
+          }
+          setTimeout(tick, 60 + Math.random() * 45);
+        } else {
+          ci--;
+          textEl.textContent = word.slice(0, ci);
+          if (ci === 0) {
+            deleting = false;
+            pi = (pi + 1) % phrases.length;
+            setTimeout(tick, 380);
+            return;
+          }
+          setTimeout(tick, 32);
+        }
+      }
+      setTimeout(tick, 1400); // start after hero loads in
+    })();
+
+    // Hero mockup — cursor-reactive 3D tilt (desktop only; mobile keeps float)
+    (function initMockupTilt() {
+      const wrap   = document.getElementById('heroMockup');
+      const tilt   = wrap && wrap.querySelector('.mockup-tilt');
+      const hero   = document.getElementById('home');
+      if (!wrap || !tilt || !hero) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if ('ontouchstart' in window) return; // mobile: keep float, skip tilt
+
+      const MAX_DEG   = 14;   // max tilt angle
+      const LERP      = 0.10; // smoothing (higher = snappier)
+      let   curRX = 0, curRY = 0;   // current
+      let   tarRX = 0, tarRY = 0;   // target
+      let   rafId = null;
+      let   active = false;
+      let   sheenFired = false;
+
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      function animate() {
+        curRX = lerp(curRX, tarRX, LERP);
+        curRY = lerp(curRY, tarRY, LERP);
+        tilt.style.transform = `rotateX(${curRX}deg) rotateY(${curRY}deg)`;
+
+        // keep looping until settled
+        const settled = Math.abs(curRX - tarRX) < 0.05 && Math.abs(curRY - tarRY) < 0.05;
+        if (!settled) {
+          rafId = requestAnimationFrame(animate);
+        } else {
+          curRX = tarRX; curRY = tarRY;
+          tilt.style.transform = `rotateX(${curRX}deg) rotateY(${curRY}deg)`;
+          rafId = null;
+          if (!active) wrap.classList.remove('tilting');
+        }
+      }
+
+      function startLoop() {
+        if (!rafId) rafId = requestAnimationFrame(animate);
+      }
+
+      hero.addEventListener('mousemove', (e) => {
+        const r   = wrap.getBoundingClientRect();
+        const cx  = r.left + r.width  / 2;
+        const cy  = r.top  + r.height / 2;
+        const dx  = (e.clientX - cx) / (r.width  / 2); // -1 to 1
+        const dy  = (e.clientY - cy) / (r.height / 2); // -1 to 1
+
+        tarRY =  dx * MAX_DEG;   // right-positive
+        tarRX = -dy * MAX_DEG;   // up-positive
+
+        if (!active) {
+          active = true;
+          wrap.classList.add('tilting');
+          // sheen fires once per entry
+          if (!sheenFired) {
+            sheenFired = true;
+            setTimeout(() => { sheenFired = false; }, 2000);
+          }
+        }
+        startLoop();
+      }, { passive: true });
+
+      hero.addEventListener('mouseleave', () => {
+        active = false;
+        tarRX = 0; tarRY = 0;
+        startLoop(); // lerp back to flat
+      });
+    })();
+
+    // Portfolio card border trace — draws in on first scroll into view
+    const traceEls = document.querySelectorAll('.portfolio-trace-border');
+    if (traceEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const traceObs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = [...traceEls].indexOf(entry.target);
+            setTimeout(() => entry.target.classList.add('traced'), idx * 180);
+            traceObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.25 });
+      traceEls.forEach(el => traceObs.observe(el));
+    }
+
+    // ─── Scroll-reactive motion (respects prefers-reduced-motion) ───
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!reduceMotion) {
+      // Hero parallax — outline wordmark + atmospheric glow drift as you
+      // scroll through the first viewport. rAF-throttled + passive = smooth.
+      const heroOutline = document.querySelector('.hero-outline-wrap');
+      const heroGlow = document.querySelector('.hero-glow');
+      let parallaxTicking = false;
+
+      const applyParallax = () => {
+        const p = Math.min(window.scrollY / window.innerHeight, 1); // 0 → 1
+        if (heroOutline) {
+          heroOutline.style.transform = `translateY(${-p * 60}px) scale(${1 + p * 0.04})`;
+          heroOutline.style.opacity = String(1 - p * 0.7);
+        }
+        if (heroGlow) {
+          heroGlow.style.transform = `translateY(${p * 40}px)`;
+          heroGlow.style.opacity = String(1 - p * 0.5);
+        }
+        parallaxTicking = false;
+      };
+
+      window.addEventListener('scroll', () => {
+        if (!parallaxTicking) { requestAnimationFrame(applyParallax); parallaxTicking = true; }
+      }, { passive: true });
+      applyParallax();
+
+      // Section dividers draw themselves in the first time they enter view.
+      // Collapse instantly first (no transition → no flash), commit the
+      // reflow, then enable the transition so only the 0→40 draw animates.
+      const dividers = document.querySelectorAll('.section-divider');
+      dividers.forEach(d => d.classList.add('js-draw'));
+      void document.body.offsetHeight;
+      dividers.forEach(d => d.classList.add('draw-ready'));
+      const drawObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('drawn');
+            drawObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 1, rootMargin: '0px 0px -8% 0px' });
+      dividers.forEach(d => drawObs.observe(d));
+    }
+
+    // ─── Hero crimson energy field (WebGL) ───
+    // GPU-rendered flowing energy + central beam. Falls back silently to the
+    // CSS .hero-glow if WebGL is unavailable. Renders at reduced internal
+    // resolution for speed; pauses when off-screen or the tab is hidden.
+    (function initEnergyField() {
+      const canvas = document.getElementById('hero-canvas');
+      if (!canvas) return;
+
+      let gl;
+      try {
+        gl = canvas.getContext('webgl', { antialias: false, alpha: false, depth: false, preserveDrawingBuffer: true })
+          || canvas.getContext('experimental-webgl');
+      } catch (e) { gl = null; }
+      if (!gl) { canvas.style.display = 'none'; return; } // → CSS fallback shows
+
+      const vertSrc = `
+        attribute vec2 a_pos;
+        void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }
+      `;
+
+      const fragSrc = `
+        precision mediump float;
+        uniform float u_time;
+        uniform vec2  u_res;
+
+        float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+        float noise(vec2 p){
+          vec2 i = floor(p), f = fract(p);
+          float a = hash(i), b = hash(i + vec2(1.0, 0.0));
+          float c = hash(i + vec2(0.0, 1.0)), d = hash(i + vec2(1.0, 1.0));
+          vec2 u = f * f * (3.0 - 2.0 * f);
+          return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+        }
+        float fbm(vec2 p){
+          float v = 0.0, a = 0.5;
+          for (int i = 0; i < 4; i++){ v += a * noise(p); p *= 2.0; a *= 0.5; }
+          return v;
+        }
+
+        void main(){
+          vec2 uv = gl_FragCoord.xy / u_res.xy;
+          float aspect = u_res.x / u_res.y;
+
+          // mob → 1.0 on portrait phone, 0.0 on landscape desktop. Desktop path
+          // is mathematically identical to before (every mix() resolves to its
+          // first arg when mob = 0).
+          float mob = clamp((0.75 - aspect) * 3.5, 0.0, 1.0);
+
+          vec2 p  = uv;
+          p.x *= aspect;                      // aspect correct
+          // mobile: zoom the noise domain so the squished portrait screen still
+          // shows desktop-like organic cloud texture instead of flat streaks.
+          p *= mix(1.0, 1.7, mob);
+          float t = u_time * 0.06;
+
+          // domain-warped flow for organic, "alive" movement
+          vec2 q = vec2(fbm(p + vec2(0.0, t)), fbm(p + vec2(5.2, -t)));
+          vec2 r = vec2(fbm(p + 3.0 * q + vec2(1.7, t * 0.4)),
+                        fbm(p + 3.0 * q + vec2(8.3, -t * 0.4)));
+          float f = fbm(p + 2.5 * r);
+
+          // crimson palette over near-black, energy pools lower-centre
+          vec3 base    = vec3(0.043, 0.024, 0.031);   // ~#0d0608
+          vec3 crimson = vec3(0.769, 0.118, 0.227);   // #C41E3A
+          vec3 hot     = vec3(1.0, 0.45, 0.48);
+
+          // organic crimson field — the "alive" layer. On mobile let it climb
+          // higher and read a touch stronger so it fills the tall screen.
+          float lower = smoothstep(1.0, mix(0.15, -0.05, mob), uv.y);
+          float energy = smoothstep(0.35, 0.95, f) * (mix(0.35, 0.46, mob) + 0.65 * lower);
+          vec3 col = mix(base, crimson, energy);
+          col = mix(col, hot, smoothstep(0.72, 1.05, f) * mix(0.5, 0.62, mob) * lower);
+
+          // breathing crimson ember pool — no beam, pure atmosphere
+          float flick  = 0.85 + 0.15 * sin(u_time * 2.7) * sin(u_time * 1.3 + 1.0);
+          float breath = 0.92 + 0.08 * sin(u_time * 0.38); // very slow pulse
+
+          // pool kept subtle (same brightness as desktop) — only marginally
+          // larger geometry on mobile. Brightness unchanged = no flat pink wash.
+          float srcDist  = length(vec2((uv.x - 0.5) * mix(1.2, 1.05, mob), uv.y * mix(0.5, 0.44, mob)));
+          float poolAura = smoothstep(mix(0.55, 0.62, mob), 0.0, srcDist);
+          float poolGlow = smoothstep(mix(0.30, 0.34, mob), 0.0, srcDist);
+          float poolCore = smoothstep(0.11, 0.0, srcDist);
+
+          // fBm noise gives the aura organic, ragged edges
+          float poolNoise = mix(1.0, f * 1.5, 0.28);
+
+          col += crimson * poolAura * 0.48 * breath * poolNoise;
+          col += crimson * poolGlow * 0.80 * breath;
+          col += hot     * poolCore * 0.95 * flick;
+
+          // vignette
+          col *= smoothstep(mix(1.25, 1.4, mob), 0.35, length(uv - 0.5));
+          gl_FragColor = vec4(col, 1.0);
+        }
+      `;
+
+      function compile(type, src){
+        const s = gl.createShader(type);
+        gl.shaderSource(s, src);
+        gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+          console.error('Shader compile error:', gl.getShaderInfoLog(s));
+          return null;
+        }
+        return s;
+      }
+
+      const vs = compile(gl.VERTEX_SHADER, vertSrc);
+      const fs = compile(gl.FRAGMENT_SHADER, fragSrc);
+      if (!vs || !fs) { canvas.style.display = 'none'; return; }
+
+      const prog = gl.createProgram();
+      gl.attachShader(prog, vs);
+      gl.attachShader(prog, fs);
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        console.error('Program link error:', gl.getProgramInfoLog(prog));
+        canvas.style.display = 'none';
+        return;
+      }
+      gl.useProgram(prog);
+
+      // full-screen quad
+      const buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+      const aPos = gl.getAttribLocation(prog, 'a_pos');
+      gl.enableVertexAttribArray(aPos);
+      gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+      const uTime = gl.getUniformLocation(prog, 'u_time');
+      const uRes  = gl.getUniformLocation(prog, 'u_res');
+
+      // render at reduced internal resolution (soft energy hides it) for speed
+      const SCALE = 0.6;
+      // On a compact phone screen the flow reads smaller/quieter, so give
+      // phones (<=768px) a slightly livelier flow. Desktop stays at 1.0×.
+      let speedFactor = 1.0;
+      function resize(){
+        const w = Math.max(1, Math.floor(canvas.clientWidth  * SCALE));
+        const h = Math.max(1, Math.floor(canvas.clientHeight * SCALE));
+        if (canvas.width !== w || canvas.height !== h) {
+          canvas.width = w; canvas.height = h;
+          gl.viewport(0, 0, w, h);
+        }
+        gl.uniform2f(uRes, w, h);
+        speedFactor = window.innerWidth <= 768 ? 1.5 : 1.0;
+      }
+
+      function draw(timeMs){
+        gl.uniform1f(uTime, timeMs * 0.001 * speedFactor);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+
+      resize();
+      draw(0); // initial synchronous frame (so something renders immediately)
+      window.addEventListener('resize', () => { resize(); if (paused) draw(performance.now()); }, { passive: true });
+
+      // animation control
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let paused = true, rafId = null, heroVisible = true;
+
+      function loop(now){ if (paused) return; resize(); draw(now); rafId = requestAnimationFrame(loop); }
+      function start(){ if (reduce || !paused) return; paused = false; rafId = requestAnimationFrame(loop); }
+      function stop(){ paused = true; if (rafId) cancelAnimationFrame(rafId); }
+
+      if (reduce) {
+        resize(); draw(1200); // one static, settled frame
+      } else {
+        // only run while the hero is on-screen
+        const heroSection = document.getElementById('home');
+        const io = new IntersectionObserver((entries) => {
+          heroVisible = entries[0].isIntersecting;
+          if (heroVisible && !document.hidden) start(); else stop();
+        }, { threshold: 0 });
+        io.observe(heroSection);
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) stop(); else if (heroVisible) start();
+        });
+        start();
+      }
+    })();
+  </script>
+
+</body>
+</html>
